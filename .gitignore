@@ -1,0 +1,56 @@
+# macOS
+.DS_Store
+**/.DS_Store
+.AppleDouble
+.LSOverride
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+
+# Generated model files and experiment outputs
+*.h5
+*.keras
+*.ckpt
+*.checkpoint
+*.pb
+*.tflite
+*.onnx
+
+# Downloaded/raw and generated dataset files
+dataset/raw/
+dataset/processed/
+
+# OS-generated files
+Thumbs.db
