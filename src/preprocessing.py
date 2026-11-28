@@ -1,5 +1,7 @@
 import glob
 import os
+
+import joblib
 import numpy as np
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
@@ -97,7 +99,7 @@ def normalize(train_df, valid_df, test_df):
     norm_val = scaler.transform(valid_df)
     norm_test = scaler.transform(test_df)
 
-    return norm_train, norm_val, norm_test
+    return norm_train, norm_val, norm_test, scaler
 
 # ---------------------------------------------------
 
@@ -137,14 +139,19 @@ def main(dataset_path, selected_features, train_split = 0.7, valid_split = 0.15,
     x_train, y_train, x_val, y_val, x_test, y_test = separate_features_labels(
         selected_features, train_df, valid_df, test_df)
 
-    x_train, x_valid, x_test = normalize(x_train, x_val, x_test)
+    x_train, x_valid, x_test, scaler = normalize(x_train, x_val, x_test)
 
     x_train, y_train, x_val, y_val, x_test, y_test = create_windows( x_train, y_train, x_val, y_val, x_test, y_test, time_step)
 
-    return  x_train, y_train, x_val, y_val, x_test, y_test
+    return  x_train, y_train, x_val, y_val, x_test, y_test, scaler
+
+# ---------------------------------------------------
 
 def save_processed_data(x_train, y_train,
-                        x_val, y_val, x_test, y_test, OUTPUT_DIR = "../dataset/processed/",):
+                        x_val, y_val, x_test, y_test, scaler,  OUTPUT_DIR = "../dataset/processed/"):
+
+    # Save the normalization scaler
+    joblib.dump(scaler, OUTPUT_DIR + "scaler.pkl")
 
     np.save(OUTPUT_DIR + "X_train.npy", x_train)
     np.save(OUTPUT_DIR + "y_train.npy", y_train)
