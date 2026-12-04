@@ -1,8 +1,20 @@
 {
+  "test_loss": 0.24000638723373413,
   "accuracy": 0.935436121012166,
   "balanced_accuracy": 0.9130064303168689,
+  "macro_precision": 0.9001449578554125,
+  "macro_recall": 0.9130064303168689,
   "macro_f1": 0.90602781819404,
+  "weighted_precision": 0.9372907146405085,
+  "weighted_recall": 0.935436121012166,
   "weighted_f1": 0.9361960926515713,
+  "macro_specificity": 0.9864337389333127,
   "kappa": 0.9157534965491342,
-  "mcc": 0.9157963500294207
+  "mcc": 0.9157963500294207,
+  "macro_roc_auc": 0.9926228114006442,
+  "micro_roc_auc": 0.9951342777235984,
+  "weighted_roc_auc": 0.9924241237934261,
+  "macro_average_precision": 0.9430229825131761,
+  "micro_average_precision": 0.9788946333021353,
+  "weighted_average_precision": 0.9699113559896432
 }
