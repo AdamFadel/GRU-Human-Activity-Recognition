@@ -1,0 +1,16 @@
+model,true_class,predicted_as,count,percent_of_true_class
+MLP baseline,Standing,Sitting,6429,6.08
+MLP baseline,Sitting,Standing,5901,4.91
+MLP baseline,Downstairs,Upstairs,2912,17.1
+MLP baseline,Upstairs,Downstairs,1895,7.19
+MLP baseline,Walking,Downstairs,1774,1.66
+Original GRU,Walking,Upstairs,3100,2.9
+Original GRU,Sitting,Standing,1756,1.46
+Original GRU,Downstairs,Upstairs,1366,8.02
+Original GRU,Downstairs,Walking,1235,7.25
+Original GRU,Jogging,Downstairs,993,3.18
+Improved GRU,Walking,Upstairs,2032,1.9
+Improved GRU,Downstairs,Walking,1608,9.44
+Improved GRU,Downstairs,Upstairs,1291,7.58
+Improved GRU,Sitting,Standing,1177,0.98
+Improved GRU,Walking,Downstairs,851,0.8

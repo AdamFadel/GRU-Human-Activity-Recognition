@@ -1,0 +1,19 @@
+class,model,precision,recall,f1
+dws,Improved GRU,0.8943,0.8248,0.8566
+dws,MLP baseline,0.7632,0.7389,0.7486
+dws,Original GRU,0.8708,0.838,0.8507
+jog,Improved GRU,0.9931,0.9914,0.9923
+jog,MLP baseline,0.9936,0.9878,0.9907
+jog,Original GRU,0.9975,0.9596,0.9778
+sit,Improved GRU,0.9945,0.9877,0.9911
+sit,MLP baseline,0.9463,0.9496,0.9479
+sit,Original GRU,0.9948,0.9824,0.9885
+std,Improved GRU,0.987,0.9913,0.9891
+std,MLP baseline,0.9432,0.9351,0.9391
+std,Original GRU,0.98,0.9936,0.9867
+ups,Improved GRU,0.8824,0.9597,0.9189
+ups,MLP baseline,0.8602,0.9141,0.8862
+ups,Original GRU,0.8462,0.9604,0.8996
+wlk,Improved GRU,0.9778,0.9715,0.9746
+wlk,MLP baseline,0.9804,0.9749,0.9776
+wlk,Original GRU,0.9831,0.9654,0.9742

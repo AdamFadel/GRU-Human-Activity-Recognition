@@ -1,0 +1,35 @@
+{
+  "seeds": [
+    17,
+    42,
+    2026
+  ],
+  "models": [
+    "improved_gru"
+  ],
+  "batch_size": 64,
+  "max_epochs": 50,
+  "learning_rate": 0.0025,
+  "dropout_rate": 0.2,
+  "selection_data": "validation only",
+  "test_data_loaded": false,
+  "train_shape": [
+    908193,
+    225,
+    3
+  ],
+  "validation_shape": [
+    135629,
+    225,
+    3
+  ],
+  "class_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "tensorflow": "2.21.0"
+}

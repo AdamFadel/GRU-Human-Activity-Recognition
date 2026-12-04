@@ -1,0 +1,9 @@
+{
+  "seed": 17,
+  "batch_size": 64,
+  "epochs_max": 50,
+  "learning_rate": 0.001,
+  "val_loss": 0.10149171203374863,
+  "val_accuracy": 0.9690183997154236,
+  "tensorflow": "2.21.0"
+}

@@ -50,7 +50,7 @@ temp/
 
 # Downloaded/raw and generated dataset files
 dataset/raw/
+dataset/processed_gru/
 dataset/processed/
-
 # OS-generated files
 Thumbs.db

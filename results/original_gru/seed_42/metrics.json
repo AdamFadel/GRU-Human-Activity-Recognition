@@ -1,0 +1,13 @@
+{
+  "model": "original_gru",
+  "seed": 42,
+  "best_epoch": 1,
+  "best_val_loss": 0.040821753442287445,
+  "best_val_accuracy": 0.9870381951332092,
+  "best_val_macro_f1": 0.9763458760595701,
+  "best_val_weighted_f1": 0.9871271867630652,
+  "checkpoint": "results/original_gru/seed_42/best_model.keras",
+  "history": "results/original_gru/seed_42/history.json",
+  "framework": "TensorFlow 2.21.0",
+  "python": "3.13.16"
+}

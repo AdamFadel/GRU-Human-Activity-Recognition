@@ -3,7 +3,7 @@ Run exactly three original-GRU and three improved-GRU experiments.
 Selection is based on validation only. The test set is deliberately not loaded here.
 """
 from __future__ import annotations
-import argparse, csv, json, os, random, platform
+import argparse, csv, json, os, random, platform, time
 from pathlib import Path
 import numpy as np
 import tensorflow as tf
@@ -20,6 +20,42 @@ BATCH_SIZE = 64
 EPOCHS = 50
 LEARNING_RATE = 0.0025
 DROPOUT_RATE = 0.20
+TYPICAL_EPOCHS = 30     # only used for the time estimate (early stopping usually ends before 50)
+
+EPOCH_TIMES = []        # seconds of every finished epoch, over all runs
+START_TIME = time.time()
+
+
+def format_time(seconds):
+    seconds = int(seconds)
+    h, rest = divmod(seconds, 3600)
+    m, s = divmod(rest, 60)
+    return f"{h}h {m:02d}m" if h else f"{m}m {s:02d}s"
+
+
+class ProgressTimer(tf.keras.callbacks.Callback):
+    """Prints one line per epoch with the time estimate for ALL runs."""
+
+    def __init__(self, run_number, total_runs, name):
+        super().__init__()
+        self.run_number, self.total_runs, self.name = run_number, total_runs, name
+
+    def on_epoch_begin(self, epoch, logs=None):
+        self.t = time.time()
+
+    def on_epoch_end(self, epoch, logs=None):
+        EPOCH_TIMES.append(time.time() - self.t)
+        avg = sum(EPOCH_TIMES) / len(EPOCH_TIMES)
+        done = epoch + 1
+        runs_left = self.total_runs - self.run_number
+        worst = ((EPOCHS - done) + runs_left * EPOCHS) * avg
+        typical = (max(0, TYPICAL_EPOCHS - done) + runs_left * TYPICAL_EPOCHS) * avg
+        print(f"[run {self.run_number}/{self.total_runs} {self.name}] epoch {done}/{EPOCHS} | "
+              f"{EPOCH_TIMES[-1]:.0f}s/epoch | loss {logs['loss']:.4f} acc {logs['accuracy']:.4f} | "
+              f"val_loss {logs['val_loss']:.4f} val_acc {logs['val_accuracy']:.4f} | "
+              f"elapsed {format_time(time.time() - START_TIME)} | "
+              f"remaining ~{format_time(typical)} (worst case {format_time(worst)})",
+              flush=True)
 
 
 def set_seed(seed: int):
@@ -66,7 +102,8 @@ def plot_history(history: dict, out_dir: Path, tag: str):
         plt.close()
 
 
-def run_one(model_name, seed, X_train, y_train, X_val, y_val, root: Path):
+def run_one(model_name, seed, X_train, y_train, X_val, y_val, root: Path,
+            run_number=1, total_runs=6):
     set_seed(seed)
     tag = f"{model_name}_seed_{seed}"
     run_dir = root / model_name / f"seed_{seed}"
@@ -87,11 +124,12 @@ def run_one(model_name, seed, X_train, y_train, X_val, y_val, root: Path):
             restore_best_weights=True, verbose=1),
         tf.keras.callbacks.CSVLogger(str(run_dir / "epoch_history.csv")),
         tf.keras.callbacks.TerminateOnNaN(),
+        ProgressTimer(run_number, total_runs, f"{model_name} seed {seed}"),
     ]
     hist = model.fit(
         X_train, y_train, validation_data=(X_val, y_val),
         epochs=EPOCHS, batch_size=BATCH_SIZE, shuffle=True,
-        callbacks=callbacks, verbose=2,
+        callbacks=callbacks, verbose=0,
     )
     # Evaluate the restored best-validation checkpoint on validation only.
     best_model = tf.keras.models.load_model(best_path)
@@ -127,13 +165,13 @@ def write_csv(rows, path):
 def summarize(rows, path: Path):
     metrics = ["best_val_loss", "best_val_accuracy", "best_val_macro_f1", "best_val_weighted_f1"]
     summary = []
-    for model_name in ("original_gru", "improved_gru"):
+    for model_name in sorted({r["model"] for r in rows}):
         subset = [r for r in rows if r["model"] == model_name]
         for metric in metrics:
             values = np.asarray([r[metric] for r in subset], dtype=float)
             summary.append({
                 "model": model_name, "metric": metric, "mean": float(values.mean()),
-                "std": float(values.std(ddof=1)), "n_runs": len(values)
+                "std": float(values.std(ddof=1)) if len(values) > 1 else 0.0, "n_runs": len(values)
             })
     write_csv(summary, path)
 
@@ -141,26 +179,48 @@ def summarize(rows, path: Path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", type=Path, default=Path("dataset/processed_gru"))
-    parser.add_argument("--output-dir", type=Path, default=Path("results/gru_experiments"))
+    parser.add_argument("--output-dir", type=Path, default=Path("results"))
+    parser.add_argument("--models", nargs="+", default=["original_gru"],
+                        choices=["original_gru", "improved_gru"],
+                        help="which GRU models to train (default: only the original GRU)")
+    parser.add_argument("--seeds", nargs="+", type=int, default=SEEDS,
+                        help="random seeds to run (default: 17 42 2026)")
     args = parser.parse_args()
     X_train, y_train, X_val, y_val = load_split(args.data_dir)
     rows = []
-    # Six controlled runs: 3 seeds × 2 architectures.
-    for model_name in ("original_gru", "improved_gru"):
+    # Controlled runs: chosen models x chosen seeds (default: original GRU, 3 seeds).
+    run_number = 0
+    total_runs = len(args.models) * len(args.seeds)
+    for model_name in args.models:
+        for seed in args.seeds:
+            run_number += 1
+            metrics_file = args.output_dir / model_name / f"seed_{seed}" / "metrics.json"
+            if metrics_file.exists():      # finished in an earlier session
+                print(f"\n=== run {run_number}/{total_runs}: {model_name}, seed={seed} "
+                      f"already finished, skipping ===", flush=True)
+                rows.append(json.loads(metrics_file.read_text(encoding="utf-8")))
+                continue
+            print(f"\n=== run {run_number}/{total_runs}: {model_name}, seed={seed} ===", flush=True)
+            rows.append(run_one(model_name, seed, X_train, y_train, X_val, y_val,
+                                args.output_dir, run_number, total_runs))
+    # Summary files cover EVERY finished run (original and improved GRU), not only this command.
+    all_rows = []
+    for name in ("original_gru", "improved_gru"):
         for seed in SEEDS:
-            print(f"\n=== {model_name}, seed={seed} ===")
-            rows.append(run_one(model_name, seed, X_train, y_train, X_val, y_val, args.output_dir))
-    write_csv(rows, args.output_dir / "three_seed_results.csv")
-    summarize(rows, args.output_dir / "summary.csv")
+            f = args.output_dir / name / f"seed_{seed}" / "metrics.json"
+            if f.exists():
+                all_rows.append(json.loads(f.read_text(encoding="utf-8")))
+    write_csv(all_rows, args.output_dir / "three_seed_results.csv")
+    summarize(all_rows, args.output_dir / "summary.csv")
     metadata = {
-        "seeds": SEEDS, "batch_size": BATCH_SIZE, "max_epochs": EPOCHS,
+        "seeds": args.seeds, "models": args.models, "batch_size": BATCH_SIZE, "max_epochs": EPOCHS,
         "learning_rate": LEARNING_RATE, "dropout_rate": DROPOUT_RATE,
         "selection_data": "validation only", "test_data_loaded": False,
         "train_shape": list(X_train.shape), "validation_shape": list(X_val.shape),
         "class_ids": list(range(6)), "tensorflow": tf.__version__,
     }
     (args.output_dir / "experiment_config.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
-    print("Completed six training runs. Test set was not loaded or used.")
+    print(f"Completed {total_runs} training run(s). Test set was not loaded or used.")
     print(f"Results: {args.output_dir}")
 
 
