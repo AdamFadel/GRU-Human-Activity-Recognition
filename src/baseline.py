@@ -2,7 +2,7 @@
 Simple MLP baseline (Jomana).
 
 Trains a small fully-connected network on the SAME windows as the GRU
-(dataset/processed_gru/). Each (225, 3) window is flattened to 675 numbers.
+(dataset/processed/). Each (225, 3) window is flattened to 675 numbers.
 It is trained with the same 3 seeds as the GRU models so that the
 MLP / original GRU / improved GRU comparison is fair.
 
@@ -25,7 +25,7 @@ from tensorflow import keras
 from tensorflow.keras import layers
 
 # ---------------- settings ----------------
-DATA_DIR = Path("dataset/processed_gru")
+DATA_DIR = Path("dataset/processed")
 OUTPUT_DIR = Path("results/baseline")
 SEEDS = [17, 42, 2026]   # same seeds as src/train.py
 BATCH_SIZE = 64          # same as the GRU

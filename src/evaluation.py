@@ -78,7 +78,7 @@ from sklearn.preprocessing import label_binarize
 # 1. SETTINGS
 # ============================================================
 
-DATA_DIR = Path("dataset/processed_gru")
+DATA_DIR = Path("dataset/processed")
 
 RESULTS_DIR = Path("results")
 FIG_DIR = RESULTS_DIR / "figures"

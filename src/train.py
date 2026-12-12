@@ -178,7 +178,8 @@ def summarize(rows, path: Path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data-dir", type=Path, default=Path("dataset/processed_gru"))
+    PROJECT_ROOT = Path(__file__).resolve().parent.parent
+    parser.add_argument("--data-dir", type=Path, default=PROJECT_ROOT / "dataset" / "processed")
     parser.add_argument("--output-dir", type=Path, default=Path("results"))
     parser.add_argument("--models", nargs="+", default=["original_gru"],
                         choices=["original_gru", "improved_gru"],

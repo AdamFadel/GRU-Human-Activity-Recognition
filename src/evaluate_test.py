@@ -13,10 +13,10 @@ from sklearn.metrics import (accuracy_score, classification_report, confusion_ma
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--data-dir", type=Path, default=Path("dataset/processed_gru"))
+    p.add_argument("--data-dir", type=Path, default=Path("dataset/processed"))
     p.add_argument("--checkpoint", type=Path, required=True)
     p.add_argument("--output-dir", type=Path, default=Path("results/final_test"))
-    p.add_argument("--label-encoder", type=Path, default=Path("dataset/processed_gru/label_encoder.joblib"))
+    p.add_argument("--label-encoder", type=Path, default=Path("dataset/processed/label_encoder.joblib"))
     args = p.parse_args()
     import joblib
     args.output_dir.mkdir(parents=True, exist_ok=True)
