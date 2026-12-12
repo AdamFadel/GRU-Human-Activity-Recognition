@@ -4,13 +4,17 @@ A team project to re-implement a published Gated Recurrent Unit (GRU) model for 
 
 ## Team
 
-| Student | Main responsibility |
-|---|---|
-| **Adam Fadel** | Dataset exploration, preprocessing, data documentation, and repository coordination |
-| **Shahd Abdelhay** | Original GRU implementation and training; modified GRU for the improvement bonus |
-| **Jomana El-Saghier** | MLP baseline, model evaluation, results comparison, and demo application |
+| # | Student | Main responsibility | Principal deliverables |
+|---:|---|---|---|
+| 1 | **Jomana El-Saghier** | Baseline, evaluation, and results | MLP baseline, test metrics, confusion matrices, comparison tables, evaluation discussion |
+| 2 | **Shahd Abdelhay** | GRU implementation and training | Original/improved GRU code, three-seed training, checkpoints, training curves |
+| 3 | **Adam Fadel** | Dataset and preprocessing | Raw-data preparation, split/window generation, scaler, dataset documentation |
+| 4 | **Abdelrahman Adel** | Paper review and methodology | Paper summary, architecture/settings traceability, research-methodology section |
+| 5 | **Abdelrahman Magdy** | Software quality and reproducibility | Repository setup, requirements, seed/package control, scripts and usage verification |
+| 6 | **Abdullah Tarek** | Experimental analysis and robustness | Ablations, cross-validation/subject-independent design, statistical interpretation |
+| 7 | **Mokhtar Ahmed** | UI demo and presentation QA | Streamlit demonstration, final presentation, visual/report consistency review |
 
-All students must understand the complete project, review one another's work, and make their own Git commits.
+All members must understand every section of the paper, codebase, dataset, and results. Each member must commit work under their own account and be prepared to explain and modify any part of the project.
 
 ## Research paper
 
@@ -267,6 +271,20 @@ The presentation should cover the paper, its model and results, MotionSense, the
 
 The cover sheet must include the faculty, course, team number, and each member's name and ID. Add student IDs and course details before submission.
 
+Professional project documents have been added:
+
+- [`Deep_Learning_Project_Report.pdf`](report/Deep_Learning_Project_Report.pdf) - submission-ready project report PDF
+- [`PROJECT_REPORT.md`](PROJECT_REPORT.md) - formal report structure and evidence-based project status
+- [`PRESENTATION_OUTLINE.md`](PRESENTATION_OUTLINE.md) - balanced seven-member presentation plan
+
+The submitted PDF is a concise 14-page report. It keeps the key images, model structures, confusion matrices, training curves, participant evidence, live-prediction evidence, team contributions, and the final submission checklist. A separate generator is available at `generate_short_report_pdf.py`.
+
+The PDF includes saved project images, model architecture diagrams, aggregate and per-seed confusion matrices, classification reports, ROC/precision-recall evidence, training curves, processed-data counts, package evidence, and the experimental comparison tables.
+
+The PDF and UI also document live AI prediction evidence produced from the saved seed-17 checkpoints. The repository-grounded AI Copilot is separate from neural activity prediction: the Copilot explains project evidence, while TensorFlow/Keras checkpoints classify 225 × 3 sensor windows.
+
+The report's cover sheet leaves student IDs and the team number as required fields; the academic year is recorded as Fourth Year.
+
 ## Reproducibility and academic integrity
 
 - Fix and report random seeds.
@@ -280,12 +298,31 @@ The cover sheet must include the faculty, course, team number, and each member's
 
 ## Project status
 
-**Current phase: Initial reproduction.**
+**Current phase: Reproduction and bonus implementation complete; final validation and submission review remain.**
 
-The immediate priority is to complete the original two-layer GRU on MotionSense, the MLP baseline, and the required evaluation. The model-improvement experiments and demo application are bonus tasks to complete afterward.
+Implemented repository areas include the original GRU, MLP baseline, improved GRU, preprocessing, three-seed training/evaluation, Streamlit demo, and comparison artifacts.
+
+Before submission, the team should complete a subject-independent or participant-aware validation, a controlled dropout ablation, raw-data window-count verification, and the official cover sheet. Use three-seed MotionSense results to describe MotionSense performance; do not present WISDM and MotionSense values as a direct benchmark without the required fair cross-dataset protocol.
 
 ## References
 
 1. Mohsen, S. (2023). Recognition of human activity using GRU deep learning algorithm. *Multimedia Tools and Applications, 82*, 47733–47749. https://doi.org/10.1007/s11042-023-15571-y
 2. Malekzadeh, M., Clegg, R. G., Cavallaro, A., & Haddadi, H. (2019). Mobile Sensor Data Anonymization. *Proceedings of the International Conference on Internet of Things Design and Implementation (IoTDI '19)*, 49–58. https://doi.org/10.1145/3302505.3310068
 3. MotionSense dataset: https://www.kaggle.com/datasets/malekzadeh/motionsense-dataset
+
+---
+
+## Interactive Pro UI — Streamlit Intelligence Studio
+
+This repository now includes a multi-page Streamlit workspace with an experiment dashboard, model comparison and explainability, sensor CSV explorer, live inference interface, repository-grounded AI Copilot, methodology guide, and artifact-readiness checks.
+
+Start it on Windows by double-clicking `START_APP.bat`, or run:
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_app.py
+```
+
+For full setup instructions, model upload requirements, and the optional local Ollama Copilot, see `APP_GUIDE.md` and `OLLAMA_SETUP.md`.
+
+**Important:** the original archive does not include raw MotionSense data, processed data/scaler files, or trained model checkpoints. Stored results are viewable immediately; live model inference requires a trusted trained `.keras`/`.h5` checkpoint and the matching training scaler for raw CSV input.

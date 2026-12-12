@@ -1,0 +1,3 @@
+-r requirements.txt
+# TensorFlow is only needed for training or loading a .keras/.h5 checkpoint.
+tensorflow>=2.15,<2.22

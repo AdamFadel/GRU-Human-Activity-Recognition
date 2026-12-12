@@ -1,0 +1,4 @@
+model,true_activity,predicted_activity,confidence_percent,checkpoint
+MLP baseline,Downstairs,Walking,99.54,seed_17
+Original GRU,Downstairs,Downstairs,99.82,seed_17
+Improved GRU,Downstairs,Downstairs,95.19,seed_17

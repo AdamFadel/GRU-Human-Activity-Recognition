@@ -1,0 +1,46 @@
+{
+  "window_index": 0,
+  "true_activity": "Downstairs",
+  "participant": 1,
+  "trial": 1,
+  "start_sample": 1488,
+  "end_sample": 1712,
+  "models": {
+    "MLP baseline": {
+      "prediction": "Walking",
+      "confidence": 0.9954233754032852,
+      "probabilities": {
+        "Downstairs": 0.004375831684599794,
+        "Jogging": 9.995543964231957e-11,
+        "Sitting": 0.0,
+        "Standing": 0.0,
+        "Upstairs": 0.00020079281215967644,
+        "Walking": 0.9954233754032852
+      }
+    },
+    "Original GRU": {
+      "prediction": "Downstairs",
+      "confidence": 0.9981726353826488,
+      "probabilities": {
+        "Downstairs": 0.9981726353826488,
+        "Jogging": 3.65904780043209e-08,
+        "Sitting": 7.502321345989116e-05,
+        "Standing": 7.470024558342508e-12,
+        "Upstairs": 0.0012846924294836963,
+        "Walking": 0.0004676123764596471
+      }
+    },
+    "Improved GRU": {
+      "prediction": "Downstairs",
+      "confidence": 0.9519301249110268,
+      "probabilities": {
+        "Downstairs": 0.9519301249110268,
+        "Jogging": 2.985363213420907e-06,
+        "Sitting": 1.3245810271899585e-09,
+        "Standing": 5.903054164791081e-08,
+        "Upstairs": 0.04431725382899439,
+        "Walking": 0.003749575541642669
+      }
+    }
+  }
+}
