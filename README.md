@@ -136,7 +136,7 @@ Present the paper's WISDM metrics, the reproduced GRU's MotionSense metrics, and
 - `dataset/README.md`
 - Dataset statistics and preprocessing documentation.
 
-### Shahd Abdelhay — GRU implementation, training, and model-improvement bonus
+### Shahd Abdelhay — GRU implementation, training, and model-improvement on new dataset
 
 **Required work**
 - Study and document the paper's GRU architecture and hyperparameters.
@@ -161,12 +161,13 @@ If the team wants to claim that it beats the paper itself, both the original and
 **Expected files and outputs**
 - `src/model.py`
 - `src/train.py`
-- `src/improved_model.py` (bonus)
+- `src/improved_model.py`
+- `app.py` (bouns)
 - Saved model checkpoints and training histories.
 - Architecture diagrams and training curves.
 - Three-seed experiment results and model discussion.
 
-### Jomana El-Saghier — Baseline, evaluation, results, and demo
+### Jomana El-Saghier — Baseline, evaluation, results, and model-improvement on paper's dataset
 
 **Required work**
 - Implement a simple MLP baseline from the course.
@@ -194,7 +195,7 @@ If the team wants to claim that it beats the paper itself, both the original and
 **Expected files and outputs**
 - `src/baseline.py`
 - `src/evaluation.py`
-- `app/app.py` (bonus)
+- `notebooks/WISDM_GRU_Reproduction_and_Improvement` (bonus)
 - Confusion matrix and classification report.
 - Results tables and comparison plots.
 - Demo application and run instructions.
